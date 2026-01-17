@@ -1,0 +1,49 @@
+koths:
+  Forest:
+    world: Artifacts
+    region: forest_koth
+    capture-seconds: 60
+    loot-table: powder
+    rolls-per-win: 6
+
+  Desert:
+    world: Artifacts
+    region: desert_koth
+    capture-seconds: 60
+    loot-table: powder
+    rolls-per-win: 6
+
+auto-koth:
+  enabled: true
+
+  # These MUST match ids in koths:
+  rotation:
+    - Forest
+    - Desert
+
+  # Which timezone to use
+  # Use server local time by default
+  timezone: SYSTEM
+
+broadcast:
+  # Broadcast capture progress only at these seconds (and always at win)
+  capture-seconds: [1, 2, 3, 4, 5, 10, 15, 30, 45, 55, 56, 57, 58, 59, 60]
+  # Broadcast contested at most once every N seconds (0 = never)
+  contested-every-seconds: 10
+
+
+messages:
+  prefix: "§x§B§1§1§2§2§6▌ KOTH ▌ §r"
+
+  started: "{prefix}§x§5§4§F§4§8§C✔ §7KOTH §f{id} §7has §fSTARTED§7!\n§x§B§1§1§2§2§6» §7Go contest KOTH to earn §fRarity Powder§7!"
+  stopped: "{prefix}§x§B§1§1§2§2§6✘ §7KOTH §f{id} §7has ended"
+
+  capturing: "{prefix}§x§B§1§1§2§2§6» §f{player} §7capturing §f{id} §8(§f{seconds}§7/§f{needed}s§8)"
+  contested: "{prefix}§x§B§1§1§2§2§6⚠ §7KOTH §f{id} §7is §fCONTESTED§7!"
+
+  won: "{prefix}§x§F§F§C§A§4§0🏆 §f{player} §7captured §f{id}§7!"
+
+  nextkoth: "{prefix}§7Next KOTH: §f{id} §7at §f{time} §8(§f{in}§8)"
+  nextkoth-none: "{prefix}§x§B§1§1§2§2§6Auto KOTH is disabled."
+
+  no-permission: "{prefix}§x§B§1§1§2§2§6✘ §7No permission"
